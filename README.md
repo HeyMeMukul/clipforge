@@ -287,7 +287,7 @@ the copyright notice.
 
 The code is MIT. The clips in [`showcase/`](showcase/README.md) are demonstration media:
 the edits are ours, the underlying gameplay footage belongs to the original creators, and
-it is **not** licensed for reuse.
+it is **not** licensed for reuse. Full text in [`NOTICE`](NOTICE).
 
 ---
 

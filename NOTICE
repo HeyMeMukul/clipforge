@@ -1,0 +1,25 @@
+ClipForge
+Copyright (c) 2026 Mukul Joshi
+
+The source code in this repository is licensed under the MIT License. See LICENSE.
+
+Third-party media
+-----------------
+The files under `showcase/` are demonstration media: edited recordings of
+gameplay streamed by third-party creators. The edits, captions, hooks and
+reframing are original to this project, but all rights in the underlying
+footage remain with the original creators and publishers.
+
+Those clips are NOT covered by the MIT License and are NOT licensed for reuse,
+redistribution or re-upload. They are included only so people evaluating
+ClipForge can see real output. If you fork this repository to run your own
+channel, replace them with footage you have the right to use.
+
+If you own this footage and want a clip removed, open an issue with the file
+name and it will be deleted.
+
+Third-party software
+--------------------
+ClipForge depends on ffmpeg, faster-whisper, OpenCV, HyperFrames, the Google API
+client libraries and other packages, each under its own license. See
+`pyproject.toml`, `package.json` and the upstream projects for details.
