@@ -187,18 +187,13 @@ Run `clipforge --help` for the full command list (30+ commands).
 ## 🧠 How it works
 
 ```mermaid
-flowchart TD
-  A[Source you own] --> B[Whisper transcript]
-  B --> C[Audio peaks + speech windows]
-  C --> D[LLM hook / payoff scoring]
-  D --> E[Cut + reframe to 9:16]
-  E --> F[Burn hook + karaoke captions]
-  F --> G[Thumbnails + metadata]
-  G --> H{Audit}
-  H -->|post| I[Human 60s review]
-  H -->|fix / reject| E
-  I --> J[YouTube Shorts]
-  J --> K[Analytics + experiment lab]
+flowchart LR
+  A[Source you own] --> B[Whisper + rank moments]
+  B --> C[Cut, reframe, burn captions]
+  C --> D{Audit}
+  D -->|fix / reject| C
+  D -->|post| E[Human review]
+  E --> F[Publish + track]
 ```
 
 Everything is files and SQLite: `data/` holds sources, transcripts and the database;
