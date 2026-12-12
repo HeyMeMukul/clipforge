@@ -1,0 +1,81 @@
+project:
+  name: ClipForge
+  timezone: Asia/Kolkata
+  # Organic gaming default: no disclosure. A paid campaign must set disclosure: "#ad" explicitly.
+  disclosure: ""
+
+llm:
+  mode: agent             # agent = local OpenCode (no API key) | api = OpenAI-compatible | off
+  base_url: https://api.openai.com/v1    # api mode only
+  model: gpt-4o-mini                     # api mode only
+  api_key_env: OPENAI_API_KEY            # api mode only
+  max_tokens: 2500
+  temperature: 0.4
+
+agent:
+  binary: opencode
+  agent: clipforge-json   # .opencode/agents/clipforge-json.md
+  model: opencode-go/deepseek-v4.1-flash#max   # Go plan, max variant, cost 0
+  timeout_seconds: 300
+  retries: 1
+
+whisper:
+  model: small            # tiny | base | small | medium | large-v3
+  window_model: large-v3   # re-transcription of short clip windows (better on Hinglish reactions)
+  window_prompt: "Hindi and English gaming stream commentary."   # biases window re-transcription only
+  min_word_prob: 0.55     # drop junk segments Whisper hallucinates over music
+  device: cpu             # cpu | cuda
+  compute_type: int8      # int8 | int8_float16 | float16
+  language: null          # null = auto-detect
+
+render:
+  width: 1080
+  height: 1920
+  fps: 30
+  crf: 18
+  preset: veryfast
+  loudness_lufs: -14
+  max_duration: 45         # gags 10-24s; story/despair clips 25-45s
+  min_duration: 10
+  reframe: auto            # auto | face | center | blur | split
+  caption_font: DejaVu Sans
+  caption_size: 86
+  caption_uppercase: true
+  hook_size: 100
+  hook_top: 120            # motion variant hook anchor (9:16, px)
+  safe_margin_bottom: 360  # keeps captions above platform UI
+  thumbnail_count: 3
+
+quality:
+  min_score: 55            # gaming moments are visual; don't let a text-only scorer kill them
+  max_windows: 36          # include audio-peak windows, not just transcript windows
+  max_duplicate_similarity: 0.86
+  block_on_qc_fail: true
+  min_sample_for_lab: 10   # never show "lift" from 2-5 clips
+
+queue:
+  timezone: Asia/Kolkata
+  retry_minutes: 15
+  max_attempts: 3
+
+publish:
+  youtube:
+    enabled: true
+    category_id: "20"      # 20 = Gaming; 24 = Entertainment
+    privacy: public        # public | unlisted | private
+    daily_limit: 5         # start slow: 1-2/day, same slot; quality over spam
+    made_for_kids: false
+    synthetic_media: false # set true only if you add realistic AI-generated footage/voice
+    reply_limit: 8         # max AI-drafted comment replies approved per day
+  instagram:
+    enabled: false         # switch on after Meta app review
+    daily_limit: 5
+  tiktok:
+    enabled: false         # requires Content Posting API audit
+
+analytics:
+  snapshot_interval_minutes: 60
+
+paths:
+  data: data
+  out: out

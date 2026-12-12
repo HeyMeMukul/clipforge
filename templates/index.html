@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Review - ClipForge{% endblock %}
+{% block content %}
+<div class="tabs">
+  {% for s in ['draft','approved','published','rejected'] %}
+    <a class="tab {% if status == s %}active{% endif %}" href="/?status={{ s }}">
+      {{ s|capitalize }} {{ counts.get(s, 0) }}
+    </a>
+  {% endfor %}
+</div>
+
+{% if not clips %}
+  <div class="panel">
+    <p class="muted">Nothing here yet. Run the pipeline:</p>
+    <p><span class="kbd">clipforge run &lt;asset-url&gt; --campaign scrubs-humorous --top 3</span></p>
+  </div>
+{% else %}
+<div class="grid">
+  {% for c in clips %}
+  <a class="card" href="/clip/{{ c.id }}">
+    {% if c.thumb_url %}<img src="{{ c.thumb_url }}" alt="">{% endif %}
+    <div class="body">
+      <h3>{{ c.title }}</h3>
+      <div class="row muted">
+        <span>{{ c.duration|round(1) }}s</span>
+        {% if c.score %}<span>score {{ c.score|round(0)|int }}</span>{% endif %}
+        {% if c.qc_data and c.qc_data.ok %}
+          <span class="pill ok">QC</span>
+        {% elif c.qc_data %}
+          <span class="pill bad">QC</span>
+        {% endif %}
+        {% if c.motion_path %}<span class="pill">motion</span>{% endif %}
+      </div>
+      <div class="muted" style="margin-top:6px">{{ c.campaign }}</div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

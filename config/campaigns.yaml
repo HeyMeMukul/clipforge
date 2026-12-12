@@ -1,0 +1,70 @@
+# Gaming-only lane. One niche, one platform, one promise.
+# Paid campaign configs are archived in data/archive/20261125_pre_gaming/campaigns.yaml.
+# Re-add them only when the gaming channel has enough reach to make them worth it.
+
+campaigns:
+  gaming:
+    name: "Gaming Shorts"
+    platform_campaign: "Gaming"
+    program: organic
+    submission_url: ""
+    payout_per_million: 0
+    payout_method: ""
+    bounty_type: ""
+    post_window: ""
+    platforms: [youtube]
+    min_views: 0
+    reframe: auto                 # center for gameplay, split for facecam streams
+    split_top_height: 1350        # 70/30 gameplay/facecam, not 50/50
+    min_duration: 10
+    max_duration: 24
+    prompt_profile: gaming
+    require_audit: true
+    audience: [US, GB, CA, AU, IN]
+    source_policy: "own capture, official publisher assets, or creator permission"
+    disclosure: ""                # organic only. Never add #ad here.
+    must_do:
+      - "Open on the action or reaction; the first 1.5 seconds must show the payoff or the stakes."
+      - "Name the exact moment and creator in the title; no vague hype."
+      - "Use only footage you have the right to use: own capture, official publisher assets, or a creator who allows clipping."
+      - "Keep the original game/stream audio; any music or SFX must be licensed."
+      - "Cut to the payoff. 10-24 seconds. No setup-only clips."
+    must_not:
+      - "No reuploaded streams with another channel's watermark."
+      - "No generic 'you won't believe', 'wait for it', 'can't believe what happened' hooks."
+      - "No #ad or paid-promotion language; this is organic."
+      - "No fake gameplay, leaks, or misleading titles."
+      - "No cutscenes or popular music that will trigger claims."
+    tone: "high-energy, specific, streamer-native, dry funny; no fake hype"
+    hashtags: ["#gaming", "#gta6", "#shorts"]
+    title_style: "specific moment + creator + result, <= 60 chars"
+
+  # Template for the next game/channel you add. Keep the same rules.
+  template:
+    name: "GAME - CHANNEL NAME"
+    platform_campaign: ""
+    program: organic
+    submission_url: ""
+    payout_method: ""
+    bounty_type: ""
+    post_window: ""
+    platforms: [youtube]
+    min_views: 0
+    reframe: auto
+    split_top_height: 1350
+    min_duration: 10
+    max_duration: 24
+    prompt_profile: gaming
+    audience: [US, GB, CA, AU, IN]
+    source_policy: "own capture, official publisher assets, or creator permission"
+    disclosure: ""
+    must_do:
+      - "Open on the action or reaction; the first 1.5 seconds must show the payoff or the stakes."
+      - "Name the exact moment and creator in the title."
+    must_not:
+      - "No reuploaded streams with another channel's watermark."
+      - "No generic hype hooks."
+      - "No #ad; this is organic."
+    tone: "high-energy, specific, streamer-native"
+    hashtags: ["#gaming", "#shorts"]
+    title_style: "specific moment + creator + result, <= 60 chars"

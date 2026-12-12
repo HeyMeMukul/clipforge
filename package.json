@@ -1,0 +1,15 @@
+{
+  "name": "clipforge",
+  "private": true,
+  "description": "HyperFrames motion renderer for the ClipForge pipeline",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "hf:doctor": "hyperframes doctor",
+    "hf:version": "hyperframes --version"
+  },
+  "dependencies": {
+    "hyperframes": "0.9.86"
+  }
+}

@@ -1,0 +1,17 @@
+faster-whisper
+av<16
+opencv-python-headless
+numpy<3
+pillow
+pyyaml
+httpx
+fastapi
+uvicorn[standard]
+jinja2
+python-multipart
+google-api-python-client
+google-auth-oauthlib
+google-auth-httplib2
+python-dotenv
+rich
+yt-dlp

@@ -1,0 +1,52 @@
+name: Bug report
+description: Something in the pipeline is broken or produced a bad render.
+title: "[bug] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please do not attach source footage you do not own,
+        and never paste tokens or `.env` contents.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: The command, the expected result, and the actual result.
+      placeholder: |
+        Command: clipforge render --source gaming-abc123 --top 2
+        Expected: two 1080x1920 clips
+        Actual: ffmpeg exits non-zero with ...
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: clipforge doctor output
+      description: Run `.venv/bin/clipforge doctor` and paste the output.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / traceback
+      description: Full traceback, or the relevant `data/agent_tasks/*.stderr.txt`.
+      render: shell
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: OS, Python, ffmpeg, Node, ClipForge version.
+      placeholder: "Ubuntu 24.04, Python 3.12, ffmpeg 6.1, Node 22, clipforge 0.1.0"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues first.
+          required: true
+        - label: I have the right to use the source I am clipping.
+          required: true

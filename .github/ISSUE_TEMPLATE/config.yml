@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report
+    url: https://github.com/HeyMeMukul/clipforge/security/advisories/new
+    about: Please report vulnerabilities privately, not as a public issue.
+  - name: Setup and troubleshooting docs
+    url: https://github.com/HeyMeMukul/clipforge/blob/main/docs/RUNBOOK.md
+    about: Doctor output, ffmpeg failures, OAuth problems and quota errors.

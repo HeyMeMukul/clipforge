@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    name: Syntax + config check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile every module
+        run: python -m compileall -q src scripts
+      - name: Validate YAML config
+        run: |
+          python -m pip install --quiet pyyaml
+          python - <<'PY'
+          import pathlib, yaml
+          for path in pathlib.Path("config").glob("*.yaml"):
+              yaml.safe_load(path.read_text(encoding="utf-8"))
+              print("ok", path)
+          PY
+
+  package:
+    name: Package installs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install without heavy media deps
+        run: |
+          python -m pip install --quiet --upgrade pip
+          python -m pip install --quiet pyyaml python-dotenv rich
+          python -m pip install --quiet -e . --no-deps
+      - name: CLI responds
+        run: clipforge --version

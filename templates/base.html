@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}ClipForge{% endblock %}</title>
+<style>
+  :root {
+    --bg:#0b0c10; --panel:#14161d; --panel2:#1b1e27; --line:#262a36;
+    --text:#e8eaf0; --muted:#8b91a3; --accent:#ffd600; --ok:#35d07f; --bad:#ff4d6d;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color:inherit; text-decoration:none; }
+  header { position:sticky; top:0; z-index:10; display:flex; align-items:center; gap:24px;
+           padding:14px 28px; background:rgba(11,12,16,.86); backdrop-filter:blur(10px);
+           border-bottom:1px solid var(--line); }
+  .brand { font-weight:800; letter-spacing:.5px; }
+  .brand span { color:var(--accent); }
+  nav a { color:var(--muted); margin-right:18px; font-weight:600; font-size:14px; }
+  nav a.active, nav a:hover { color:var(--text); }
+  main { max-width:1400px; margin:0 auto; padding:28px; }
+  .tabs { display:flex; gap:8px; margin-bottom:22px; flex-wrap:wrap; }
+  .tab { padding:8px 14px; border:1px solid var(--line); border-radius:999px;
+         color:var(--muted); font-weight:600; font-size:13px; }
+  .tab.active { background:var(--accent); color:#111; border-color:var(--accent); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:18px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; overflow:hidden;
+          transition:transform .12s ease, border-color .12s ease; }
+  .card:hover { transform:translateY(-2px); border-color:#3a4052; }
+  .card img { width:100%; aspect-ratio:9/16; object-fit:cover; display:block; background:#000; }
+  .card .body { padding:12px 13px 14px; }
+  .card h3 { margin:0 0 6px; font-size:14px; line-height:1.35; }
+  .muted { color:var(--muted); font-size:12.5px; }
+  .row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .pill { font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; background:#232735; color:#c9cede; }
+  .pill.ok { background:rgba(53,208,127,.14); color:var(--ok); }
+  .pill.bad { background:rgba(255,77,109,.14); color:var(--bad); }
+  .layout { display:grid; grid-template-columns:minmax(320px,420px) 1fr; gap:28px; align-items:start; }
+  @media (max-width:900px){ .layout { grid-template-columns:1fr; } }
+  video { width:100%; max-height:74vh; border-radius:14px; background:#000; border:1px solid var(--line); }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  label { display:block; font-size:12px; font-weight:700; color:var(--muted);
+          text-transform:uppercase; letter-spacing:.6px; margin:14px 0 6px; }
+  input[type=text], textarea { width:100%; background:var(--panel2); color:var(--text);
+          border:1px solid var(--line); border-radius:10px; padding:11px 12px; font:inherit; }
+  textarea { min-height:120px; resize:vertical; }
+  .actions { display:flex; gap:10px; margin-top:20px; flex-wrap:wrap; }
+  button { cursor:pointer; border:0; border-radius:10px; padding:11px 18px; font-weight:800; font-size:14px; }
+  .primary { background:var(--accent); color:#111; }
+  .ghost { background:#232735; color:var(--text); }
+  .danger { background:rgba(255,77,109,.16); color:var(--bad); }
+  .thumbs { display:flex; gap:10px; margin-top:8px; flex-wrap:wrap; }
+  .thumbs label { margin:0; text-transform:none; letter-spacing:0; }
+  .thumbs img { width:92px; aspect-ratio:9/16; object-fit:cover; border-radius:8px; border:2px solid transparent; }
+  .thumbs input:checked + img { border-color:var(--accent); }
+  .thumbs input { display:none; }
+  .flash { padding:11px 14px; border-radius:10px; margin-bottom:16px; font-weight:600; }
+  .flash.ok { background:rgba(53,208,127,.12); color:var(--ok); }
+  .flash.bad { background:rgba(255,77,109,.12); color:var(--bad); }
+  ul.qc { margin:8px 0 0; padding-left:18px; }
+  ul.qc li { margin:3px 0; font-size:13px; }
+  .kbd { font-family:ui-monospace,monospace; background:#232735; padding:2px 6px; border-radius:5px; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">CLIP<span>FORGE</span></div>
+  <nav>
+    <a href="/?status=draft" class="{% if status is defined and status == 'draft' %}active{% endif %}">Review</a>
+    <a href="/?status=approved">Approved</a>
+    <a href="/?status=published">Published</a>
+    <a href="/?status=rejected">Rejected</a>
+  </nav>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<script>{% block scripts %}{% endblock %}</script>
+</body>
+</html>

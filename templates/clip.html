@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}{{ clip.title }} - ClipForge{% endblock %}
+{% block content %}
+{% if error %}<div class="flash bad">{{ error }}</div>{% endif %}
+{% if ok %}<div class="flash ok">{{ ok }}</div>{% endif %}
+
+<div class="layout">
+  <div>
+    <video src="{{ clip.video_url }}" controls loop playsinline></video>
+    {% if clip.motion_url %}
+    <p class="muted" style="margin:16px 0 6px">
+      Motion variant (HyperFrames)
+      {% if clip.motion_qc_data and clip.motion_qc_data.ok %}<span class="pill ok">QC pass</span>
+      {% elif clip.motion_qc_data %}<span class="pill bad">QC fail</span>{% endif %}
+    </p>
+    <video src="{{ clip.motion_url }}" controls loop playsinline></video>
+    {% if clip.motion_qc_data and clip.motion_qc_data.issues %}
+    <ul class="qc">{% for i in clip.motion_qc_data.issues %}<li>{{ i }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% else %}
+    <p class="muted" style="margin:12px 0 0">No motion variant. Run <code>clipforge motion {{ clip.id }}</code>.</p>
+    {% endif %}
+    <div class="panel" style="margin-top:14px">
+      <div class="row">
+        <span class="pill">{{ clip.status }}</span>
+        {% if clip.score %}<span class="pill">score {{ clip.score|round(0)|int }}</span>{% endif %}
+        <span class="pill">{{ clip.duration|round(1) }}s</span>
+        {% if clip.qc_data and clip.qc_data.ok %}<span class="pill ok">QC pass</span>
+        {% elif clip.qc_data %}<span class="pill bad">QC fail</span>{% endif %}
+      </div>
+      <p class="muted" style="margin:10px 0 0">{{ clip.campaign }} &middot; {{ clip.source_title }}</p>
+      {% if clip.why %}<p class="muted" style="margin:6px 0 0">Why: {{ clip.why }}</p>{% endif %}
+
+      {% if clip.qc_data %}
+        {% if clip.qc_data.issues %}
+          <p style="margin:14px 0 0;color:var(--bad);font-weight:700">Blocking issues</p>
+          <ul class="qc">{% for i in clip.qc_data.issues %}<li>{{ i }}</li>{% endfor %}</ul>
+        {% endif %}
+        {% if clip.qc_data.warnings %}
+          <p style="margin:14px 0 0;color:#ffb020;font-weight:700">Warnings</p>
+          <ul class="qc">{% for i in clip.qc_data.warnings %}<li>{{ i }}</li>{% endfor %}</ul>
+        {% endif %}
+      {% endif %}
+
+      {% if posts %}
+        <p style="margin:16px 0 0;font-weight:700">Published</p>
+        {% for p in posts %}
+          <p class="muted" style="margin:4px 0"><a href="{{ p.url }}" target="_blank">{{ p.platform }} &middot; {{ p.url }}</a></p>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="panel">
+    <form method="post" action="/clip/{{ clip.id }}/save" id="metaform">
+      <label for="title">Title</label>
+      <input type="text" id="title" name="title" value="{{ clip.title }}" maxlength="100">
+
+      <label for="hook">On-screen hook</label>
+      <input type="text" id="hook" name="hook" value="{{ clip.hook }}" maxlength="70">
+
+      <label for="description">Description</label>
+      <textarea id="description" name="description">{{ clip.description }}</textarea>
+
+      <label for="hashtags">Hashtags</label>
+      <input type="text" id="hashtags" name="hashtags" value="{{ clip.hashtags }}">
+
+      {% if thumbs %}
+      <label>Cover</label>
+      <div class="thumbs">
+        {% for t in thumbs %}
+        <label>
+          <input type="radio" name="thumb_path" value="{{ t.path }}" {% if clip.thumb_path == t.path %}checked{% endif %}>
+          <img src="{{ t.url }}" alt="">
+        </label>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <label for="variant">Publish variant</label>
+      <select id="variant" name="variant">
+        <option value="baseline">Captioned (ffmpeg)</option>
+        <option value="motion" {% if not clip.motion_path %}disabled{% endif %}>Motion (HyperFrames)</option>
+      </select>
+
+      <div class="actions">
+        <button class="primary" type="submit">Save</button>
+        <button class="ghost" id="btn-approve" type="submit" formaction="/clip/{{ clip.id }}/approve">Approve (A)</button>
+        <button class="danger" id="btn-reject" type="submit" formaction="/clip/{{ clip.id }}/reject">Reject (R)</button>
+        <button class="primary" id="btn-youtube" type="submit" formaction="/clip/{{ clip.id }}/publish" name="platform" value="youtube">YouTube (P)</button>
+        <button class="ghost" id="btn-instagram" type="submit" formaction="/clip/{{ clip.id }}/publish" name="platform" value="instagram">Instagram (I)</button>
+      </div>
+    </form>
+    <p class="muted" style="margin-top:14px">Disclosure must stay in the description. It is enforced by QC.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('keydown', (e) => {
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea') return;
+  if (e.key === 'a') document.getElementById('btn-approve').click();
+  if (e.key === 'r') document.getElementById('btn-reject').click();
+  if (e.key === 'p') document.getElementById('btn-youtube').click();
+  if (e.key === 'i') document.getElementById('btn-instagram').click();
+});
+</script>
+{% endblock %}

@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clipforge"
+version = "0.1.0"
+description = "Open-source AI clipping pipeline: turn long gaming VODs into YouTube Shorts, TikTok videos and Reels."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Mukul Joshi" }]
+keywords = [
+  "ai-clipping",
+  "youtube-shorts",
+  "gaming",
+  "video-editing",
+  "automation",
+  "whisper",
+  "ffmpeg",
+  "streamers",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Video :: Non-Linear Editor",
+]
+dependencies = [
+  "faster-whisper",
+  "av<16",
+  "opencv-python-headless",
+  "numpy<3",
+  "pillow",
+  "pyyaml",
+  "httpx",
+  "fastapi",
+  "uvicorn[standard]",
+  "jinja2",
+  "python-multipart",
+  "google-api-python-client",
+  "google-auth-oauthlib",
+  "google-auth-httplib2",
+  "python-dotenv",
+  "rich",
+  "yt-dlp",
+]
+
+[project.urls]
+Homepage = "https://github.com/HeyMeMukul/clipforge"
+Repository = "https://github.com/HeyMeMukul/clipforge"
+Issues = "https://github.com/HeyMeMukul/clipforge/issues"
+Changelog = "https://github.com/HeyMeMukul/clipforge/blob/main/CHANGELOG.md"
+
+[project.scripts]
+clipforge = "clipforge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

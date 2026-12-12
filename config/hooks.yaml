@@ -1,0 +1,112 @@
+# Hook archetypes. Used by the prompts and the weekly lab review.
+# A hook must be true to the clip. A mismatch is worse than a boring hook.
+
+hooks:
+  curiosity_gap:
+    description: Point at a missing piece of information the viewer now needs.
+    templates:
+      - "The part nobody talks about"
+      - "Nobody warned him"
+      - "This is why it happened"
+    example: "The part nobody talks about"
+    best_for: story, explainer, reveal
+    risk: vague if the payoff is weak
+
+  contradiction:
+    description: Put two facts next to each other that should not both be true.
+    templates:
+      - "He saved $40. He spent $200."
+      - "One item in. Full cart out."
+    example: "He saved $40. He spent $200."
+    best_for: money, shopping, irony
+    risk: confusing if the numbers are not clear
+
+  stakes:
+    description: Make the cost of failure obvious in one line.
+    templates:
+      - "If this goes wrong, it's over"
+      - "One shot at this"
+    example: "If this goes wrong, it's over"
+    best_for: competition, gameplay, challenge
+    risk: overpromising
+
+  confession:
+    description: Admit something the audience recognises in themselves.
+    templates:
+      - "I have a problem"
+      - "I did the thing again"
+    example: "I have a problem"
+    best_for: relatable, comedy, lifestyle
+    risk: self-pity if overused
+
+  direct_address:
+    description: Put the viewer inside the moment.
+    templates:
+      - "You've done this"
+      - "You know exactly what happens next"
+    example: "You've done this"
+    best_for: relatable, comedy
+    risk: generic
+
+  negation:
+    description: Tell the viewer what not to do.
+    templates:
+      - "Never do this"
+      - "Do not make this mistake"
+    example: "Never do this"
+    best_for: tips, mistakes, warnings
+    risk: preachy
+
+  number:
+    description: A concrete number creates specificity and a promise of scale.
+    templates:
+      - "Twelve bags"
+      - "Three things nobody noticed"
+    example: "Twelve bags in the trunk"
+    best_for: lists, reveals, stats
+    risk: listicle feel
+
+  reaction:
+    description: Lead with someone else's reaction to the event.
+    templates:
+      - "The cashier looked at me like..."
+      - "His face when..."
+    example: "The cashier looked at me like I was a magician"
+    best_for: comedy, surprise, gameplay
+    risk: needs a readable face
+
+  before_after:
+    description: Show the state change in the hook itself.
+    templates:
+      - "One item in. Full cart out."
+      - "Before this, he had nothing"
+    example: "One item in. Full cart out."
+    best_for: transformation, process, results
+    risk: spoils the reveal
+
+  social_proof:
+    description: Signal that a group already cares.
+    templates:
+      - "Everyone does this"
+      - "The whole comment section agrees"
+    example: "Everyone does this"
+    best_for: relatable, trend
+    risk: unverifiable
+
+  pattern_interrupt:
+    description: Break the expected rhythm with a direct instruction.
+    templates:
+      - "Wait for the last line"
+      - "Watch his hand"
+    example: "Wait for the last line"
+    best_for: short clips with a late payoff
+    risk: clickbait if the payoff is weak
+
+  list:
+    description: Promise a bounded set the viewer can finish.
+    templates:
+      - "Three things you missed"
+      - "Two reasons this happened"
+    example: "Three things you missed"
+    best_for: analysis, tips, Easter eggs
+    risk: padding
