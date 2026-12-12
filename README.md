@@ -44,53 +44,66 @@ human, because that is the part that keeps a channel alive.
 
 ## 🎬 Showcase
 
-Six clips produced by this exact pipeline. Click a frame to watch the file in the repo.
+<p align="center">
+  <img src="assets/hero.gif" width="300" alt="The first three seconds of a ClipForge render: hook burned into frame 0, 70/30 gameplay and facecam split">
+</p>
+<p align="center"><sub>The first three seconds of a real render — hook on screen at frame 0, 70/30 split, facecam never cropped out.</sub></p>
+
+Six clips produced by this exact pipeline and published on
+[Highlightiva](https://youtube.com/@Highlightiva). **Click a frame to watch the Short on
+YouTube**; the small `mp4` link opens the raw file in the repo.
 
 <table>
   <tr>
     <td width="33%" align="center">
-      <a href="showcase/gamerfleet-bhai-bhai-chase.mp4">
+      <a href="https://youtube.com/shorts/ppF4B8RuGrY">
         <img src="showcase/thumbs/gamerfleet-bhai-bhai-chase.jpg" width="210" alt="GamerFleet yells bhai bhai through a GTA 6 highway chase">
       </a><br>
       <b>Bhai bhai chase</b><br>
-      <sub>16s · 70/30 split · panic reaction</sub>
+      <sub>16s · blur-pad + PIP · panic reaction<br>
+      <a href="https://github.com/HeyMeMukul/clipforge/raw/main/showcase/gamerfleet-bhai-bhai-chase.mp4">mp4</a></sub>
     </td>
     <td width="33%" align="center">
-      <a href="showcase/gamerfleet-tunnel-crash.mp4">
+      <a href="https://youtube.com/shorts/dVbtMPqd9FM">
         <img src="showcase/thumbs/gamerfleet-tunnel-crash.jpg" width="210" alt="GamerFleet crashes out in the GTA 6 tunnel">
       </a><br>
       <b>Tunnel crash</b><br>
-      <sub>14s · 70/30 split · single-action gag</sub>
+      <sub>14s · 70/30 split · single-action gag<br>
+      <a href="https://github.com/HeyMeMukul/clipforge/raw/main/showcase/gamerfleet-tunnel-crash.mp4">mp4</a></sub>
     </td>
     <td width="33%" align="center">
-      <a href="showcase/gamerfleet-truck-wreck.mp4">
+      <a href="https://youtube.com/shorts/7w14U67V2Kw">
         <img src="showcase/thumbs/gamerfleet-truck-wreck.jpg" width="210" alt="GamerFleet's GTA 6 truck run ends in a wreck">
       </a><br>
       <b>Truck wreck</b><br>
-      <sub>14s · 70/30 split · wreck + reaction</sub>
+      <sub>14s · 70/30 split · wreck + reaction<br>
+      <a href="https://github.com/HeyMeMukul/clipforge/raw/main/showcase/gamerfleet-truck-wreck.mp4">mp4</a></sub>
     </td>
   </tr>
   <tr>
     <td width="33%" align="center">
-      <a href="showcase/gamerfleet-wasted-mission.mp4">
+      <a href="https://youtube.com/shorts/fPeKU5zzXLs">
         <img src="showcase/thumbs/gamerfleet-wasted-mission.jpg" width="210" alt="GamerFleet gets wasted on the GTA 6 mission">
       </a><br>
       <b>Wasted on mission</b><br>
-      <sub>12s · 70/30 split · punchline beat</sub>
+      <sub>12s · 70/30 split · punchline beat<br>
+      <a href="https://github.com/HeyMeMukul/clipforge/raw/main/showcase/gamerfleet-wasted-mission.mp4">mp4</a></sub>
     </td>
     <td width="33%" align="center">
-      <a href="showcase/speed-52-hours-gta6.mp4">
+      <a href="https://youtube.com/shorts/OhKTojlIkIM">
         <img src="showcase/thumbs/speed-52-hours-gta6.jpg" width="210" alt="Speed loses 52 hours in GTA 6">
       </a><br>
       <b>52 hours deleted</b><br>
-      <sub>30s · story renderer · stakes need room</sub>
+      <sub>30s · story renderer · stakes need room<br>
+      <a href="https://github.com/HeyMeMukul/clipforge/raw/main/showcase/speed-52-hours-gta6.mp4">mp4</a></sub>
     </td>
     <td width="33%" align="center">
-      <a href="showcase/gamerfleet-worst-crashes-gta6.mp4">
+      <a href="https://youtube.com/shorts/ShKgBsb9QEo">
         <img src="showcase/thumbs/gamerfleet-worst-crashes-gta6.jpg" width="210" alt="GamerFleet's worst GTA 6 crashes">
       </a><br>
       <b>Worst crashes</b><br>
-      <sub>32s · numbered list · escalation</sub>
+      <sub>32s · numbered list · escalation<br>
+      <a href="https://github.com/HeyMeMukul/clipforge/raw/main/showcase/gamerfleet-worst-crashes-gta6.mp4">mp4</a></sub>
     </td>
   </tr>
 </table>
