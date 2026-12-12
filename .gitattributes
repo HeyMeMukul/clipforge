@@ -1,0 +1,16 @@
+* text=auto eol=lf
+
+*.mp4 binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webm binary
+
+# Generated showcase media is not part of the source diff
+showcase/*.mp4 -diff
+showcase/thumbs/*.jpg -diff
+
+# Docs and prompts are documentation, not app code
+docs/* linguist-documentation
+*.md linguist-documentation
+prompts/* linguist-documentation
