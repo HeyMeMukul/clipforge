@@ -51,7 +51,7 @@ human, because that is the part that keeps a channel alive.
 
 Six clips produced by this exact pipeline and published on
 [Highlightiva](https://youtube.com/@Highlightiva). **Click a frame to watch the Short on
-YouTube**; the small `mp4` link opens the raw file in the repo.
+YouTube**; the small `mp4` link downloads the source file.
 
 <table>
   <tr>

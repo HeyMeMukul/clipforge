@@ -7,7 +7,7 @@ review before it was posted.
 
 **Watch them on YouTube** (they play instantly). GitHub's file page does not
 embed a video player, so opening an `.mp4` blob only offers a download — use the
-`raw` link if you want the file itself.
+`mp4` link if you want the file itself (it downloads).
 
 | Clip | Format | Watch | File |
 |---|---|---|---|
