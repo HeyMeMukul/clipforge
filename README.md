@@ -187,7 +187,7 @@ Run `clipforge --help` for the full command list (30+ commands).
 ## 🧠 How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
   A[Source you own] --> B[Whisper + rank moments]
   B --> C[Cut, reframe, burn captions]
   C --> D{Audit}
