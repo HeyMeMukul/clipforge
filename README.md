@@ -187,7 +187,7 @@ Run `clipforge --help` for the full command list (30+ commands).
 ## 🧠 How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
   A[Source you own] --> B[Whisper transcript]
   B --> C[Audio peaks + speech windows]
   C --> D[LLM hook / payoff scoring]
